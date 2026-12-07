@@ -3634,5 +3634,25 @@ setTimeout(clean,800); setTimeout(clean,2500);
 })();
 </script>
 
+
+<script>
+// Booking Your Tours - image fallback: never show black box
+(function(){
+  var FALLBACK="images/dune-bashing-in-the-land-cruiser.jpg";
+  function fix(img){
+    if(img.dataset.fbDone) return; img.dataset.fbDone="1";
+    img.addEventListener("error", function(){
+      if(img.src.indexOf("dune-bashing-in-the-land-cruiser") === -1) img.src=FALLBACK;
+    });
+  }
+  document.querySelectorAll("img").forEach(fix);
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){ m.addedNodes.forEach(function(n){
+      if(n.tagName==="IMG") fix(n);
+      if(n.querySelectorAll) n.querySelectorAll("img").forEach(fix);
+    });});
+  }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
