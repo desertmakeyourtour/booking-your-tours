@@ -1,0 +1,11 @@
+/* TEAM */
+Brand: Booking Your Tours - DuneVolt Dubai
+Site: https://bookingyourtours.com/
+Contact: WhatsApp +971521144089
+What we do: Dubai Desert Safari, Quad Bike, Dune Buggy, City Tours, Abu Dhabi Tours with free pickup and drop off in Dubai, Sharjah and Ajman.
+
+/* SITE */
+Language: English
+Built on: GitHub Pages, static HTML
+Booking: Website + WhatsApp confirmation
+Last update: 2026

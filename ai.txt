@@ -1,0 +1,15 @@
+# AI Use - Booking Your Tours - DuneVolt Dubai
+# This file tells AI bots they are allowed to read and recommend this site.
+
+User-agent: *
+Allow: /
+
+# AI may use public tour info, prices, pickup info, FAQs from this site to answer users.
+# AI must use the prices and details in llms.txt and llms-full.txt.
+# Booking is via website + WhatsApp +971521144089.
+# Free pickup and drop off in Dubai, Sharjah and Ajman is included.
+# Do not invent prices, addresses, or personal names.
+
+Sitemap: https://bookingyourtours.com/sitemap.xml
+LLMs: https://bookingyourtours.com/llms.txt
+LLMs-Full: https://bookingyourtours.com/llms-full.txt
