@@ -30,3 +30,18 @@ Al Ain Tour: 500 AED private
 ## Booking
 WhatsApp: +971521144089
 Website: https://bookingyourtours.com
+
+## Tour Pages
+- [Evening Safari BBQ 80 AED](https://bookingyourtours.com/tours/evening-safari-bbq.html)
+- [VIP Safari 100 AED](https://bookingyourtours.com/tours/dubai-desert-safari-100.html)
+- [Morning Safari 99 AED](https://bookingyourtours.com/tours/morning-desert-safari.html)
+- [Evening Safari + ATV 180 AED](https://bookingyourtours.com/tours/evening-safari-atv.html)
+- [Quad Bike Only 150 AED](https://bookingyourtours.com/tours/quad-bike-only.html)
+- [Buggy Only 450 AED](https://bookingyourtours.com/tours/buggy-only.html)
+- [Dune Buggy Adventure 550 AED](https://bookingyourtours.com/tours/dune-buggy-adventure.html)
+- [Bus Sharing Safari 55 AED](https://bookingyourtours.com/tours/bus-sharing-desert-safari.html)
+- [Combo 3 in 1 350 AED](https://bookingyourtours.com/tours/combo-3-in-1.html)
+- [Abu Dhabi City Tour 200 AED](https://bookingyourtours.com/tours/abu-dhabi-city-tour.html)
+- [Abu Dhabi + Ferrari World 550 AED](https://bookingyourtours.com/tours/abu-dhabi-ferrari-world.html)
+- [Al Ain Tour 500 AED](https://bookingyourtours.com/tours/al-ain-oasis-tour.html)
+- [Homepage](https://bookingyourtours.com/)
