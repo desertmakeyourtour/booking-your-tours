@@ -25,7 +25,7 @@ input,select{width:100%;padding:11px;margin:5px 0 14px;border:1px solid #e5d9bd;
 .pack{margin-top:9px;background:#fffaf0;border:1px solid #ecd9a8;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .packname{font-size:18px;font-weight:bold}.price{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-radius:12px;padding:10px 14px;text-align:center;font-family:Arial}
 .price b{font-size:19px}.price small{display:block;font-size:9px;letter-spacing:1px}
-.boxes{display:grid;grid-template-columns:1fr 1.6fr 1.4fr 1.2fr;gap:8px;margin-top:8px}
+.boxes{display:grid;grid-template-columns:.8fr 1.5fr 1.7fr 1.1fr;gap:8px;margin-top:8px}
 @media(max-width:600px){.boxes{grid-template-columns:1fr 1fr}}
 .box{border:1px solid #eee;border-radius:10px;padding:8px;font-family:Arial}.box .val{font-weight:bold;font-size:15px;margin-top:4px}
 .totalbox{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:0}.totalbox .lab{color:#fff}.totalbox .val{font-size:20px}
@@ -60,7 +60,7 @@ input,select{width:100%;padding:11px;margin:5px 0 14px;border:1px solid #e5d9bd;
 <div><label>PERSONS</label><input id="persons" type="number" value="2" min="1" oninput="upd()"></div></div>
 <label id="loclabel">PICKUP HOTEL / LOCATION</label><input id="loc" placeholder="Hotel name, Dubai" oninput="upd()">
 <label>TOUR</label><select id="tour" onchange="upd()"></select>
-<div class="note" id="note"></div><button class="btn" onclick="upd()">🎟 Generate Voucher</button></div>
+<label>EXTRA REQUEST (OPTIONAL)</label><input id="extra" placeholder="e.g. Vegetarian food, wheelchair, birthday" oninput="upd()"><div class="note" id="note"></div><button class="btn" onclick="upd()">🎟 Generate Voucher</button></div>
 <div><div id="voucher">
 <div class="vhead"><div class="logo"><b>Booking</b> <span>Your Tours</span><small>- DUNEVOLT DUBAI -</small></div>
 <div><div class="conf">✔ Booking Confirmed</div><div class="vtitle">BOOKING VOUCHER</div><div class="vcat" id="cat">DESERT SAFARI • DUBAI, UAE</div></div></div>
@@ -72,9 +72,9 @@ input,select{width:100%;padding:11px;margin:5px 0 14px;border:1px solid #e5d9bd;
 <div class="boxes">
 <div class="box"><div class="lab">👥 PERSONS</div><div class="val" id="vpersons">2</div></div>
 <div class="box"><div class="lab" id="vloclabel">📍 PICKUP LOCATION</div><div class="val" id="vloc" style="font-style:italic">Pickup location</div></div>
-<div class="box"><div class="lab" id="vtimelabel">🕐 PICKUP TIME</div><div class="val" id="vtime">2:30 PM - 3:00 PM</div></div>
+<div class="box"><div class="lab" id="vtimelabel">🕐 PICKUP TIME</div><div class="val" id="vtime" style="white-space:nowrap;font-size:14px">2:30 PM - 3:00 PM</div></div>
 <div class="box totalbox"><div class="lab">TOTAL</div><div class="val" id="vtotal">400 AED</div></div></div></div>
-<div class="bar"><span id="bar">Free Pickup &amp; Drop-off Included ✔</span><small id="barsub">FROM HOTEL TO DESERT &amp; BACK</small></div>
+<div id="vextra" style="margin:9px 16px 0;background:#fff7e0;border:1px dashed #c9a227;border-radius:10px;padding:8px 12px;font-family:Arial;font-size:14px;display:none"></div><div class="bar"><span id="bar">Free Pickup &amp; Drop-off Included ✔</span><small id="barsub">FROM HOTEL TO DESERT &amp; BACK</small></div>
 <div class="foot"><span>🟢 <b>+971 52 114 4089</b> &nbsp; 🌐 <b>bookingyourtours.com</b></span><span id="code"></span></div>
 <div class="carry">Please carry this voucher on the day of your tour.</div>
 </div><button class="copy" style="background:linear-gradient(90deg,#f59e0b,#ea580c)" onclick="downloadVoucher()">⬇ Download Voucher</button><button class="copy" onclick="copyText()">📋 Copy Voucher Text</button></div></div>
@@ -117,6 +117,7 @@ document.getElementById('vpack').textContent=t[0];document.getElementById('vpric
 document.getElementById('vpersons').textContent=p;
 document.getElementById('vloc').textContent=document.getElementById('loc').value||'Pickup location';
 document.getElementById('vtime').textContent=t[6];document.getElementById('vtotal').textContent=total+' AED';
+var ex=document.getElementById('extra').value.trim(),ve=document.getElementById('vextra');if(ex){ve.style.display='block';ve.innerHTML='<b style="color:#b8860b">NOTE:</b> '+ex}else{ve.style.display='none'}
 var bar=document.getElementById('bar'),sub=document.getElementById('barsub'),ll=document.getElementById('vloclabel'),tl=document.getElementById('vtimelabel'),fl=document.getElementById('loclabel');
 if(t[5]==='self'){bar.textContent='Self Drive / Meeting Point - No Pickup Included';sub.textContent='PICKUP AED 250 EXTRA';ll.textContent='📍 MEETING POINT';tl.textContent='🕐 REPORTING TIME';fl.textContent='MEETING POINT'}
 else if(t[5]==='camp'){bar.textContent='Self Drive to Camp - No Pickup Included';sub.textContent='ARRIVE AT CAMP DIRECTLY';ll.textContent='📍 CAMP LOCATION';tl.textContent='🕐 ARRIVAL TIME';fl.textContent='CAMP LOCATION'}
@@ -129,7 +130,7 @@ var a=document.createElement('a');a.download='voucher-'+name+'.png';a.href=canva
 }).catch(function(){alert('Download nahi hua, screenshot le lo')});
 }
 function copyText(){var t=T[sel.value],p=+document.getElementById('persons').value||1;
-var s='BOOKING VOUCHER\nBooking Your Tours - DuneVolt Dubai\nGuest: '+document.getElementById('name').value+'\nContact: '+document.getElementById('contact').value+'\nTour: '+t[0]+'\nDate: '+document.getElementById('date').value+'\nPersons: '+p+'\nLocation: '+document.getElementById('loc').value+'\nTime: '+t[6]+'\nTotal: AED '+(t[1]*p)+'\nWhatsApp: +971 52 114 4089';
+var s='BOOKING VOUCHER\nBooking Your Tours - DuneVolt Dubai\nGuest: '+document.getElementById('name').value+'\nContact: '+document.getElementById('contact').value+'\nTour: '+t[0]+'\nDate: '+document.getElementById('date').value+'\nPersons: '+p+'\nLocation: '+document.getElementById('loc').value+'\nTime: '+t[6]+'\nTotal: AED '+(t[1]*p)+'\nNote: '+document.getElementById('extra').value+'\nWhatsApp: +971 52 114 4089';
 navigator.clipboard.writeText(s);alert('Copy ho gaya')}
 upd();
 </script></body></html>
