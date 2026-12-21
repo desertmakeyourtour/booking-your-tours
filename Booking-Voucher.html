@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Booking Voucher</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#111827;color:#111}
+#lock{max-width:360px;margin:80px auto;background:#fff;padding:28px;border-radius:16px;text-align:center}
+#lock input{width:100%;padding:14px;font-size:20px;text-align:center;letter-spacing:4px;margin:14px 0}
+button{background:#b8860b;color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
+#app{display:none;max-width:1100px;margin:auto;padding:16px;gap:16px;grid-template-columns:340px 1fr}
+@media(max-width:800px){#app{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;padding:18px}
+label{font-size:12px;font-weight:bold;color:#555}input,select{width:100%;padding:11px;margin:5px 0 13px;border:1px solid #ccc;border-radius:9px;font-size:16px}
+#voucher{background:#fffdf5;border:3px solid #c9a227;border-radius:18px;overflow:hidden;max-width:640px;margin:auto}
+.head{background:#0b1f3a;color:#fff;padding:16px 20px;display:flex;justify-content:space-between}
+.head b{color:#f5c542;font-size:22px}.hero{background:linear-gradient(135deg,#7c4a03,#c9a227,#0b1f3a);color:#fff;padding:34px 20px;text-align:center}
+.hero h1{margin:0;font-size:34px}.hero p{letter-spacing:2px;font-size:12px}
+.body{padding:18px 20px}.name{font-size:26px;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.lab{font-size:11px;color:#888;letter-spacing:1px}.val{font-weight:bold;font-size:17px}
+.bar{background:#14532d;color:#fff;text-align:center;padding:13px;font-weight:bold}
+.foot{text-align:center;padding:13px;color:#555;font-size:13px}.total{color:#b8860b;font-size:24px}
+</style></head><body>
+<div id="lock"><h2>Booking Voucher</h2><p>Password dalo</p>
+<input id="pw" type="password" inputmode="numeric" placeholder="******">
+<button onclick="unlock()">Open Voucher</button><p id="err" style="color:red"></p></div>
+
+<div id="app">
+<div class="card"><h3>Guest Detail</h3>
+<label>Guest Name</label><input id="name" placeholder="Guest name" oninput="upd()">
+<label>Guest WhatsApp / Contact Number</label><input id="contact" placeholder="+91 ..." oninput="upd()">
+<label>Date</label><input id="date" type="date" oninput="upd()">
+<label id="loclabel">Pickup Hotel / Location</label><input id="loc" placeholder="Hotel name, area" oninput="upd()">
+<label>Tour</label><select id="tour" onchange="upd()"></select>
+<label>Persons</label><input id="persons" type="number" value="2" min="1" oninput="upd()">
+<label>Pickup / Reporting Time</label><input id="time" value="2:30 PM" oninput="upd()">
+<button onclick="copyText()">Copy Voucher Text</button></div>
+
+<div><div id="voucher">
+<div class="head"><div><b>BOOKING YOUR TOURS</b><br><small>DUNEVOLT DUBAI</small></div>
+<div style="text-align:right"><b style="font-size:16px">BOOKING VOUCHER</b><br><small id="cat">DESERT SAFARI • UAE</small></div></div>
+<div class="hero"><h1 id="htitle">Desert Safari</h1><p id="hsub">DUNE BASHING • CAMEL RIDE • BBQ DINNER</p></div>
+<div class="body"><div class="lab">GUEST NAME</div><div class="name" id="vname">Guest Name</div>
+<div id="vcontact" style="font-weight:bold"></div>
+<div class="grid">
+<div><div class="lab">DATE</div><div class="val" id="vdate">-</div></div>
+<div><div class="lab">PACKAGE</div><div class="val" id="vpack">-</div></div>
+<div><div class="lab">PERSONS</div><div class="val" id="vpersons">2</div></div>
+<div><div class="lab" id="vloclabel">PICKUP LOCATION</div><div class="val" id="vloc">-</div></div>
+<div><div class="lab" id="vtimelabel">PICKUP TIME</div><div class="val" id="vtime">2:30 PM</div></div>
+<div><div class="lab">TOTAL TO PAY</div><div class="val total" id="vtotal">-</div></div>
+</div></div>
+<div class="bar" id="bar">Free Pickup &amp; Drop-off Included</div>
+<div class="foot">Booking Your Tours - DuneVolt Dubai<br>WhatsApp: +971 52 114 4089 • bookingyourtours.com</div>
+</div></div></div>
+<script>
+var T=[
+["Evening Safari BBQ",80,"Desert Safari","DUNE BASHING • CAMEL RIDE • BBQ DINNER","DESERT SAFARI • UAE","pickup"],
+["VIP Safari",100,"Desert Safari","DUNE BASHING • VIP SITTING • BBQ DINNER","DESERT SAFARI • UAE","pickup"],
+["Morning Safari",99,"Desert Safari","DUNE BASHING • CAMEL RIDE • SANDBOARDING","DESERT SAFARI • UAE","pickup"],
+["Morning Safari + Quad Bike",160,"Desert Safari","DUNE BASHING • QUAD BIKE • CAMEL RIDE","DESERT SAFARI • UAE","pickup"],
+["Evening Safari + Quad Bike",180,"Desert Safari","DUNE BASHING • QUAD BIKE • BBQ DINNER","DESERT SAFARI • UAE","pickup"],
+["VIP Safari + Quad Bike",200,"Desert Safari","DUNE BASHING • QUAD BIKE • VIP SITTING","DESERT SAFARI • UAE","pickup"],
+["Evening Safari Red Dunes",110,"Desert Safari","RED DUNES • CAMEL RIDE • BBQ DINNER","DESERT SAFARI • UAE","pickup"],
+["Camp Only Self Drive",35,"Desert Camp","BBQ DINNER • CAMEL RIDE • LIVE SHOWS","DESERT CAMP • UAE","camp"],
+["Bus Sharing Safari",55,"Desert Safari","DUNE BASHING • CAMEL RIDE • BBQ DINNER","DESERT SAFARI • UAE","pickup"],
+["Quad Bike Only Self Drive",150,"Quad Bike","QUAD BIKE • DESERT RIDE • SUNSET","QUAD BIKE • UAE","self"],
+["Buggy Only Meeting Point",450,"Dune Buggy","DUNE BUGGY • DESERT DRIVE • SUNSET","DUNE BUGGY • UAE","self"],
+["Dune Buggy Adventure",550,"Dune Buggy","DUNE BUGGY • SAFARI • BBQ CAMP","DUNE BUGGY • UAE","pickup"],
+["Dubai City Tour",150,"Dubai City Tour","BURJ KHALIFA • OLD DUBAI • MARINA","DUBAI CITY • UAE","pickup"],
+["Abu Dhabi Tour",200,"Abu Dhabi Tour","GRAND MOSQUE • CORNICHE • HERITAGE","ABU DHABI • UAE","pickup"],
+["Abu Dhabi + Ferrari World",550,"Abu Dhabi + Ferrari World","GRAND MOSQUE • FERRARI WORLD • YAS ISLAND","ABU DHABI • UAE","pickup"],
+["Dhow Cruise",160,"Dhow Cruise","MARINA • DINNER • LIVE SHOW","DHOW CRUISE • UAE","pickup"],
+["Combo 3 in 1",350,"Combo Tour","DESERT SAFARI • DUBAI CITY • DHOW CRUISE","COMBO TOUR • UAE","pickup"]
+];
+var sel=document.getElementById('tour');
+T.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.text=t[0]+" - AED "+t[1];sel.add(o)});
+sel.value=5;
+function unlock(){if(document.getElementById('pw').value==="199127"){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='grid';upd()}else{document.getElementById('err').textContent='Password galat hai'}}
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+function upd(){var t=T[sel.value],p=+document.getElementById('persons').value||1;
+document.getElementById('htitle').textContent=t[2];document.getElementById('hsub').textContent=t[3];
+document.getElementById('cat').textContent=t[4];
+document.getElementById('vname').textContent=document.getElementById('name').value||'Guest Name';
+var c=document.getElementById('contact').value;document.getElementById('vcontact').textContent=c?'CONTACT: '+c:'';
+var d=document.getElementById('date').value;document.getElementById('vdate').textContent=d?new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'-';
+document.getElementById('vpack').textContent=t[0]+' - AED '+t[1]+' per person';
+document.getElementById('vpersons').textContent=p;
+document.getElementById('vloc').textContent=document.getElementById('loc').value||'-';
+document.getElementById('vtime').textContent=document.getElementById('time').value;
+document.getElementById('vtotal').textContent='AED '+(t[1]*p);
+var bar=document.getElementById('bar'),ll=document.getElementById('vloclabel'),tl=document.getElementById('vtimelabel'),fl=document.getElementById('loclabel');
+if(t[5]==='self'){bar.textContent='Self Drive / Meeting Point - No Pickup Included • Pickup AED 250 extra';ll.textContent='MEETING POINT';tl.textContent='REPORTING TIME';fl.textContent='Meeting Point'}
+else if(t[5]==='camp'){bar.textContent='Self Drive to Camp - No Pickup Included';ll.textContent='CAMP LOCATION';tl.textContent='ARRIVAL TIME';fl.textContent='Camp Location'}
+else{bar.textContent='Free Pickup & Drop-off Included';ll.textContent='PICKUP LOCATION';tl.textContent='PICKUP TIME';fl.textContent='Pickup Hotel / Location'}}
+function copyText(){var t=T[sel.value],p=+document.getElementById('persons').value||1;
+var s='BOOKING VOUCHER\nBooking Your Tours - DuneVolt Dubai\nGuest: '+document.getElementById('name').value+'\nContact: '+document.getElementById('contact').value+'\nTour: '+t[0]+'\nDate: '+document.getElementById('date').value+'\nPersons: '+p+'\nLocation: '+document.getElementById('loc').value+'\nTime: '+document.getElementById('time').value+'\nTotal: AED '+(t[1]*p)+'\nWhatsApp: +971 52 114 4089';
+navigator.clipboard.writeText(s);alert('Copy ho gaya')}
+upd();
+</script></body></html>
