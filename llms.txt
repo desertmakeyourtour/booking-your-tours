@@ -13,6 +13,9 @@ Red Dunes Safari: 110 AED per person
 Camp Only: 35 AED per person
 Bus Sharing Safari: 55 AED per person
 Private Car Safari: 400 AED up to 2 persons, extra person 110 AED
+VIP Luxury Desert Safari: 999 AED for 2 persons, private car, quad bike 30 minutes, VIP seating, free pickup Palm, Marina, JBR, Downtown
+Luxury Adventure Buggy: 1999 AED for 2 persons, dune buggy 60 minutes, VIP seating, food service on table
+Luxury Extreme: 2999 AED for 2 persons, dune buggy 60 minutes, after adventure dinner at Al Hadheerah restaurant
 Quad Bike Only: 150 AED self drive, pickup 250 AED extra
 Buggy Only: 450 AED meeting point, pickup 250 AED extra
 Dune Buggy Adventure: 550 AED per person, pickup included
@@ -44,4 +47,5 @@ Website: https://bookingyourtours.com
 - [Abu Dhabi City Tour 200 AED](https://bookingyourtours.com/tours/abu-dhabi-city-tour.html)
 - [Abu Dhabi + Ferrari World 550 AED](https://bookingyourtours.com/tours/abu-dhabi-ferrari-world.html)
 - [Al Ain Tour 500 AED](https://bookingyourtours.com/tours/al-ain-oasis-tour.html)
+- [VIP Luxury Desert Safari 999 AED for 2](https://bookingyourtours.com/tours/vip-desert-safari-999.html)
 - [Homepage](https://bookingyourtours.com/)
